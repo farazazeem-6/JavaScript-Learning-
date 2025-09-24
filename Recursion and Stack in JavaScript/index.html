@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recursion and stack</title>
+    <style>
+        body {
+            font-family: 'Courier New', monospace;
+            margin: 20px;
+            background: #f5f5f5;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .step {
+            margin: 20px 0;
+            padding: 15px;
+            border-left: 4px solid #3498db;
+            background: #f8f9fa;
+            border-radius: 5px;
+        }
+
+        .call-box {
+            background: #e3f2fd;
+            border: 2px solid #2196f3;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 10px 0;
+            position: relative;
+        }
+
+        .call-header {
+            font-weight: bold;
+            color: #1976d2;
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+
+        .call-details {
+            background: white;
+            padding: 10px;
+            border-radius: 5px;
+            margin: 5px 0;
+            border-left: 3px solid #4caf50;
+        }
+
+        .array-case {
+            background: #e8f5e8;
+            border-left-color: #4caf50;
+        }
+
+        .object-case {
+            background: #fff3e0;
+            border-left-color: #ff9800;
+        }
+
+        .return-value {
+            background: #c8e6c9;
+            border: 2px solid #4caf50;
+            border-radius: 5px;
+            padding: 10px;
+            margin: 10px 0;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .waiting {
+            background: #ffecb3;
+            border: 2px dashed #ffa000;
+            border-radius: 5px;
+            padding: 10px;
+            margin: 10px 0;
+            font-style: italic;
+        }
+
+        .tree-structure {
+            font-family: monospace;
+            background: #f5f5f5;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            overflow-x: auto;
+        }
+
+        .indent-1 {
+            margin-left: 20px;
+        }
+
+        .indent-2 {
+            margin-left: 40px;
+        }
+
+        .indent-3 {
+            margin-left: 60px;
+        }
+
+        .indent-4 {
+            margin-left: 80px;
+        }
+
+        .highlight {
+            background: #ffeb3b;
+            padding: 2px 4px;
+            border-radius: 3px;
+        }
+
+        .final-result {
+            background: #4caf50;
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            font-size: 24px;
+            font-weight: bold;
+            margin: 20px 0;
+        }
+
+        .data-structure {
+            background: #f0f0f0;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 20px 0;
+            font-size: 14px;
+        }
+
+        .calculation {
+            background: #e1f5fe;
+            border-left: 4px solid #0277bd;
+            padding: 10px;
+            margin: 10px 0;
+            font-family: monospace;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h1>🔄 Recursive Salary Sum - Step by Step Visualization</h1>
+
+        <div class="data-structure">
+            <h3>📊 Company Data Structure:</h3>
+            <pre>
+company = {
+    sales: [
+        {name: 'John', salary: 1000},
+        {name: 'Alice', salary: 1600}
+    ],
+    development: {
+        sites: [
+            {name: 'Peter', salary: 2000},
+            {name: 'Alex', salary: 1800}
+        ],
+        internals: [
+            {name: 'Jack', salary: 1300}
+        ]
+    }
+}
+            </pre>
+        </div>
+
+        <div class="step">
+            <h2>🎯 Initial Call: sumSalaries(company)</h2>
+
+            <div class="call-box">
+                <div class="call-header">📞 CALL 1: sumSalaries(company)</div>
+                <div class="call-details object-case">
+                    <strong>Parameter:</strong> company (entire object)<br>
+                    <strong>Type Check:</strong> Array.isArray(company) → <span class="highlight">false</span><br>
+                    <strong>Action:</strong> Go to CASE 2 (Object with subdepartments)<br>
+                    <strong>Initialize:</strong> sum = 0<br>
+                    <strong>Object.values(company):</strong> [sales_array, development_object]
+                </div>
+
+                <div class="waiting">
+                    ⏳ Starting loop to process each department...
+                </div>
+            </div>
+        </div>
+
+        <div class="step">
+            <h2>🏢 Processing Sales Department</h2>
+
+            <div class="call-box">
+                <div class="call-header">📞 CALL 2: sumSalaries(sales)</div>
+                <div class="call-details array-case">
+                    <strong>Parameter:</strong> sales = [{John: 1000}, {Alice: 1600}]<br>
+                    <strong>Type Check:</strong> Array.isArray(sales) → <span class="highlight">true</span><br>
+                    <strong>Action:</strong> Go to CASE 1 (Array of employees)<br>
+                    <strong>Reduce Operation:</strong>
+                </div>
+
+                <div class="calculation">
+                    Step 1: prev = 0, current = {John: 1000}<br>
+                    → 0 + 1000 = 1000<br><br>
+                    Step 2: prev = 1000, current = {Alice: 1600}<br>
+                    → 1000 + 1600 = 2600
+                </div>
+
+                <div class="return-value">
+                    ✅ RETURNS: 2600
+                </div>
+            </div>
+
+            <div class="call-box">
+                <div class="call-header">🔄 Back to CALL 1</div>
+                <div class="call-details">
+                    <strong>Loop Iteration 1 Complete:</strong><br>
+                    sum += 2600 → sum = 0 + 2600 = <span class="highlight">2600</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="step">
+            <h2>💻 Processing Development Department</h2>
+
+            <div class="call-box">
+                <div class="call-header">📞 CALL 3: sumSalaries(development)</div>
+                <div class="call-details object-case">
+                    <strong>Parameter:</strong> development = {sites: [...], internals: [...]}<br>
+                    <strong>Type Check:</strong> Array.isArray(development) → <span class="highlight">false</span><br>
+                    <strong>Action:</strong> Go to CASE 2 (Object with subdepartments)<br>
+                    <strong>Initialize:</strong> sum = 0<br>
+                    <strong>Object.values(development):</strong> [sites_array, internals_array]
+                </div>
+
+                <div class="waiting">
+                    ⏳ Starting loop to process each subdepartment...
+                </div>
+            </div>
+        </div>
+
+        <div class="step">
+            <h2>🌐 Processing Sites Subdepartment</h2>
+
+            <div class="call-box">
+                <div class="call-header">📞 CALL 4: sumSalaries(sites)</div>
+                <div class="call-details array-case">
+                    <strong>Parameter:</strong> sites = [{Peter: 2000}, {Alex: 1800}]<br>
+                    <strong>Type Check:</strong> Array.isArray(sites) → <span class="highlight">true</span><br>
+                    <strong>Action:</strong> Go to CASE 1 (Array of employees)<br>
+                    <strong>Reduce Operation:</strong>
+                </div>
+
+                <div class="calculation">
+                    Step 1: prev = 0, current = {Peter: 2000}<br>
+                    → 0 + 2000 = 2000<br><br>
+                    Step 2: prev = 2000, current = {Alex: 1800}<br>
+                    → 2000 + 1800 = 3800
+                </div>
+
+                <div class="return-value">
+                    ✅ RETURNS: 3800
+                </div>
+            </div>
+
+            <div class="call-box">
+                <div class="call-header">🔄 Back to CALL 3</div>
+                <div class="call-details">
+                    <strong>Loop Iteration 1 Complete:</strong><br>
+                    sum += 3800 → sum = 0 + 3800 = <span class="highlight">3800</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="step">
+            <h2>🔧 Processing Internals Subdepartment</h2>
+
+            <div class="call-box">
+                <div class="call-header">📞 CALL 5: sumSalaries(internals)</div>
+                <div class="call-details array-case">
+                    <strong>Parameter:</strong> internals = [{Jack: 1300}]<br>
+                    <strong>Type Check:</strong> Array.isArray(internals) → <span class="highlight">true</span><br>
+                    <strong>Action:</strong> Go to CASE 1 (Array of employees)<br>
+                    <strong>Reduce Operation:</strong>
+                </div>
+
+                <div class="calculation">
+                    Step 1: prev = 0, current = {Jack: 1300}<br>
+                    → 0 + 1300 = 1300
+                </div>
+
+                <div class="return-value">
+                    ✅ RETURNS: 1300
+                </div>
+            </div>
+
+            <div class="call-box">
+                <div class="call-header">🔄 Back to CALL 3</div>
+                <div class="call-details">
+                    <strong>Loop Iteration 2 Complete:</strong><br>
+                    sum += 1300 → sum = 3800 + 1300 = <span class="highlight">5100</span><br><br>
+                    <strong>All development subdepartments processed!</strong>
+                </div>
+
+                <div class="return-value">
+                    ✅ CALL 3 RETURNS: 5100
+                </div>
+            </div>
+        </div>
+
+        <div class="step">
+            <h2>🏁 Final Calculation</h2>
+
+            <div class="call-box">
+                <div class="call-header">🔄 Back to CALL 1 (Final)</div>
+                <div class="call-details">
+                    <strong>Loop Iteration 2 Complete:</strong><br>
+                    sum += 5100 → sum = 2600 + 5100 = <span class="highlight">7700</span><br><br>
+                    <strong>All company departments processed!</strong>
+                </div>
+            </div>
+        </div>
+
+        <div class="final-result">
+            🎉 FINAL RESULT: 7700
+        </div>
+
+        <div class="tree-structure">
+            <h3>📈 Complete Call Stack Visualization:</h3>
+            <pre>
+sumSalaries(company) → sum = 0
+├── sumSalaries(sales) → ARRAY CASE
+│   ├── John: 1000
+│   ├── Alice: 1600
+│   └── <strong>RETURNS: 2600</strong> ✅
+│   
+├── sum = 0 + 2600 = 2600
+│
+├── sumSalaries(development) → sum = 0
+│   ├── sumSalaries(sites) → ARRAY CASE
+│   │   ├── Peter: 2000
+│   │   ├── Alex: 1800
+│   │   └── <strong>RETURNS: 3800</strong> ✅
+│   │
+│   ├── sum = 0 + 3800 = 3800
+│   │
+│   ├── sumSalaries(internals) → ARRAY CASE
+│   │   ├── Jack: 1300
+│   │   └── <strong>RETURNS: 1300</strong> ✅
+│   │
+│   ├── sum = 3800 + 1300 = 5100
+│   └── <strong>RETURNS: 5100</strong> ✅
+│
+├── sum = 2600 + 5100 = 7700
+└── <strong>FINAL RETURN: 7700</strong> 🎯
+            </pre>
+        </div>
+
+        <div class="step">
+            <h3>🔑 Key Points:</h3>
+            <ul>
+                <li><strong>Case 1 (Arrays):</strong> Direct salary summation using reduce()</li>
+                <li><strong>Case 2 (Objects):</strong> Recursive calls for each subdepartment</li>
+                <li><strong>Stack Unwinding:</strong> Results bubble up from deepest calls to root</li>
+                <li><strong>Accumulation:</strong> Each level adds its results to build final sum</li>
+            </ul>
+        </div>
+    </div>
+
+    <script src="/script.js"></script>
+</body>
+
+</html>

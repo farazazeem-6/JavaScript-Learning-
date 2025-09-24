@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Map and Set</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            font-size: 2.5em;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .execution-step {
+            background: #f8f9fa;
+            border: 3px solid #007bff;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            position: relative;
+        }
+
+        .step-number {
+            position: absolute;
+            top: -15px;
+            left: 20px;
+            background: #007bff;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+
+        .code-line {
+            background: #2d3748;
+            color: #e2e8f0;
+            padding: 15px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 1.1em;
+            margin: 10px 0;
+            border-left: 5px solid #4299e1;
+        }
+
+        .memory-state {
+            background: #fff3cd;
+            border: 2px solid #ffc107;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 10px 0;
+        }
+
+        .cache-state {
+            background: #d4edda;
+            border: 2px solid #28a745;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 10px 0;
+        }
+
+        .variable-state {
+            background: #e2e3e5;
+            border: 2px solid #6c757d;
+            padding: 10px;
+            border-radius: 5px;
+            margin: 5px 0;
+            font-family: monospace;
+        }
+
+        .iteration-header {
+            background: linear-gradient(45deg, #ff6b6b, #feca57);
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            font-size: 1.3em;
+            font-weight: bold;
+            margin: 30px 0 20px 0;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+        }
+
+        .function-call {
+            background: #e8f4fd;
+            border: 2px dashed #3498db;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 10px 0;
+        }
+
+        .condition-check {
+            background: #ffeaa7;
+            border: 2px solid #fdcb6e;
+            padding: 10px;
+            border-radius: 5px;
+            margin: 10px 0;
+            font-weight: bold;
+        }
+
+        .highlight {
+            background: #ff6b6b;
+            color: white;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+
+        .success {
+            background: #00b894;
+            color: white;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+
+        .problem {
+            background: #ff7675;
+            color: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+            font-weight: bold;
+            text-align: center;
+            font-size: 1.2em;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h1>🔍 Line by Line Program Execution</h1>
+
+        <div class="iteration-header">🚀 PROGRAM STARTS - INITIAL STATE</div>
+
+        <div class="execution-step">
+            <div class="step-number">1</div>
+            <h3>Creating the Cache</h3>
+            <div class="code-line">let cache = new Map();</div>
+
+            <div class="memory-state">
+                <strong>🧠 Memory State After Line 1:</strong><br>
+                <div class="variable-state">cache = Map { } (empty map created)</div>
+            </div>
+
+            <p><strong>What happened:</strong> JavaScript created an empty Map object and stored it in variable 'cache'.
+                Think of it as creating an empty box to store key-value pairs.</p>
+        </div>
+
+        <div class="execution-step">
+            <div class="step-number">2</div>
+            <h3>Function Definition</h3>
+            <div class="code-line">function process(obj) { ... }</div>
+
+            <div class="memory-state">
+                <strong>🧠 Memory State After Line 2:</strong><br>
+                <div class="variable-state">cache = Map { } (still empty)</div>
+                <div class="variable-state">process = function (defined but not called yet)</div>
+            </div>
+
+            <p><strong>What happened:</strong> JavaScript read the function definition and stored it in memory. The
+                function is ready to be called but hasn't been executed yet.</p>
+        </div>
+
+        <div class="iteration-header">📋 MAIN.JS STARTS - FIRST USAGE</div>
+
+        <div class="execution-step">
+            <div class="step-number">3</div>
+            <h3>Creating an Object</h3>
+            <div class="code-line">let obj = {/* let's say we have an object */};</div>
+
+            <div class="memory-state">
+                <strong>🧠 Memory State After Line 3:</strong><br>
+                <div class="variable-state">cache = Map { } (still empty)</div>
+                <div class="variable-state">obj = { name: "example", id: 123 } (some object)</div>
+                <div class="variable-state">process = function (ready to use)</div>
+            </div>
+
+            <p><strong>What happened:</strong> Created a new object and stored it in variable 'obj'. Let's imagine it's
+                something like {name: "example", id: 123}.</p>
+        </div>
+
+        <div class="execution-step">
+            <div class="step-number">4</div>
+            <h3>First Function Call</h3>
+            <div class="code-line">let result1 = process(obj); // calculated</div>
+
+            <div class="function-call">
+                <h4>🔄 Inside process() function - ITERATION 1:</h4>
+
+                <div class="condition-check">
+                    <strong>Step 4a:</strong> Check if (!cache.has(obj))<br>
+                    cache.has(obj) = false (object not in cache)<br>
+                    !false = true ✅ Condition is TRUE
+                </div>
+
+                <div class="code-line">if (!cache.has(obj)) { // This runs!</div>
+
+                <div class="condition-check">
+                    <strong>Step 4b:</strong> Calculate result<br>
+                    let result = /* expensive calculation for obj */;<br>
+                    <span class="highlight">⏱️ This takes time! (2 seconds)</span><br>
+                    result = "calculated_value_for_obj"
+                </div>
+
+                <div class="code-line">let result = /* calculations of the result for */ obj;</div>
+
+                <div class="condition-check">
+                    <strong>Step 4c:</strong> Store in cache<br>
+                    cache.set(obj, result);<br>
+                    <span class="success">📝 Stored in cache!</span>
+                </div>
+
+                <div class="code-line">cache.set(obj, result);</div>
+
+                <div class="condition-check">
+                    <strong>Step 4d:</strong> Return result<br>
+                    return result;<br>
+                    <span class="success">↩️ Returns "calculated_value_for_obj"</span>
+                </div>
+
+                <div class="code-line">return result;</div>
+            </div>
+
+            <div class="memory-state">
+                <strong>🧠 Memory State After Line 4:</strong><br>
+                <div class="variable-state">cache = Map { obj → "calculated_value_for_obj" }</div>
+                <div class="variable-state">obj = { name: "example", id: 123 }</div>
+                <div class="variable-state">result1 = "calculated_value_for_obj"</div>
+            </div>
+
+            <p><strong>What happened:</strong> First time calling process()! Function had to calculate the result
+                (slow), then stored it in cache for future use.</p>
+        </div>
+
+        <div class="execution-step">
+            <div class="step-number">5</div>
+            <h3>Second Function Call</h3>
+            <div class="code-line">let result2 = process(obj); // remembered result taken from cache</div>
+
+            <div class="function-call">
+                <h4>🔄 Inside process() function - ITERATION 2:</h4>
+
+                <div class="condition-check">
+                    <strong>Step 5a:</strong> Check if (!cache.has(obj))<br>
+                    cache.has(obj) = true (object IS in cache!)<br>
+                    !true = false ❌ Condition is FALSE
+                </div>
+
+                <div class="code-line">if (!cache.has(obj)) { // This DOESN'T run!</div>
+
+                <div class="condition-check">
+                    <strong>Step 5b:</strong> Skip to else part<br>
+                    <span class="success">⚡ No calculation needed!</span><br>
+                    Jump directly to return cache.get(obj);
+                </div>
+
+                <div class="code-line">return cache.get(obj); // Returns cached value instantly!</div>
+
+                <div class="condition-check">
+                    <strong>Step 5c:</strong> Get from cache<br>
+                    cache.get(obj) = "calculated_value_for_obj"<br>
+                    <span class="success">🚀 Super fast! (0.001 seconds)</span>
+                </div>
+            </div>
+
+            <div class="memory-state">
+                <strong>🧠 Memory State After Line 5:</strong><br>
+                <div class="variable-state">cache = Map { obj → "calculated_value_for_obj" } (unchanged)</div>
+                <div class="variable-state">obj = { name: "example", id: 123 }</div>
+                <div class="variable-state">result1 = "calculated_value_for_obj"</div>
+                <div class="variable-state">result2 = "calculated_value_for_obj" (same as result1!)</div>
+            </div>
+
+            <p><strong>What happened:</strong> Second call was super fast! Function found the object in cache and
+                returned the stored result immediately. No recalculation needed!</p>
+        </div>
+
+        <div class="iteration-header">⚠️ THE PROBLEM APPEARS</div>
+
+        <div class="execution-step">
+            <div class="step-number">6</div>
+            <h3>Setting Object to Null</h3>
+            <div class="code-line">obj = null;</div>
+
+            <div class="memory-state">
+                <strong>🧠 Memory State After Line 6:</strong><br>
+                <div class="variable-state">cache = Map { [object Object] → "calculated_value_for_obj" } ⚠️</div>
+                <div class="variable-state">obj = null (we released our reference)</div>
+                <div class="variable-state">result1 = "calculated_value_for_obj"</div>
+                <div class="variable-state">result2 = "calculated_value_for_obj"</div>
+            </div>
+
+            <p><strong>What happened:</strong> We set obj to null, meaning we don't need it anymore. BUT the original
+                object is still trapped inside the cache! The cache is holding a reference to it.</p>
+        </div>
+
+        <div class="execution-step">
+            <div class="step-number">7</div>
+            <h3>Checking Cache Size</h3>
+            <div class="code-line">alert(cache.size); // 1 (Ouch! The object is still in cache, taking memory!)</div>
+
+            <div class="cache-state">
+                <strong>🔍 Cache Inspection:</strong><br>
+                cache.size = 1<br>
+                Cache contents: Map { [object Object] → "calculated_value_for_obj" }<br>
+                <span class="highlight">🚨 MEMORY LEAK!</span>
+            </div>
+
+            <div class="memory-state">
+                <strong>🧠 Final Memory State:</strong><br>
+                <div class="variable-state">cache = Map { [dead object] → "calculated_value_for_obj" }</div>
+                <div class="variable-state">obj = null</div>
+                <div class="variable-state">result1 = "calculated_value_for_obj"</div>
+                <div class="variable-state">result2 = "calculated_value_for_obj"</div>
+                <div class="problem">The object we don't need is still consuming memory!</div>
+            </div>
+
+            <p><strong>What happened:</strong> Even though we set obj = null, the cache still holds a reference to the
+                original object. This prevents the garbage collector from cleaning it up, causing a memory leak!</p>
+        </div>
+
+        <div class="iteration-header">📊 EXECUTION SUMMARY</div>
+
+        <div class="execution-step">
+            <div class="step-number">∑</div>
+            <h3>Complete Execution Flow</h3>
+
+            <div class="function-call">
+                <h4>🎯 Function Call Timeline:</h4>
+                <p><strong>Call #1:</strong> cache.has(obj) = false → Calculate → Store → Return</p>
+                <p><strong>Call #2:</strong> cache.has(obj) = true → Skip calculation → Return cached</p>
+            </div>
+
+            <div class="function-call">
+                <h4>🧮 Performance Comparison:</h4>
+                <p><strong>First call:</strong> ~2000ms (slow calculation)</p>
+                <p><strong>Second call:</strong> ~1ms (instant cache lookup)</p>
+                <p><strong>Speed improvement:</strong> 2000x faster!</p>
+            </div>
+
+            <div class="function-call">
+                <h4>🔍 Iterator Details:</h4>
+                <p><strong>Total function iterations:</strong> 2</p>
+                <p><strong>Cache hits:</strong> 1 (second call)</p>
+                <p><strong>Cache misses:</strong> 1 (first call)</p>
+                <p><strong>Objects calculated:</strong> 1</p>
+                <p><strong>Objects leaked:</strong> 1 ⚠️</p>
+            </div>
+
+            <div class="problem">
+                <strong>🚨 THE CORE PROBLEM:</strong><br>
+                The cache creates a strong reference to objects, preventing garbage collection even when we no longer
+                need them. This causes memory leaks in long-running applications!
+            </div>
+        </div>
+    </div>
+
+    <!-- <script src="/script.js"></script> -->
+</body>
+
+</html>
